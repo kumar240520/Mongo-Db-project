@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+    <style>
+    .Editchat{
+    width: auto;
+    padding: 12px;
+    border: 2px solid black;
+    text-align: center;
+    display: inline-block;
+    border-radius: 10px;
+    position: absolute;
+    left: 580px;
+}
+</style>
+</head>
+<body>
+    <div class="Editchat">
+    <h2>Edit your chat <%= chat._id %></h2>
+    <h4>This chat was sent by: <i><%= chat.from %></i> To: <i><%= chat.to %></i></h4>
+    
+  <form method="POST" action="/chats/<%= chat._id %>?_method=PUT"  onsubmit="return confirmEdit()">
+   
+    <label for="msg">Write your message:</label><br>
+    <textarea name="msg" id="msg" rows="10" cols="50"><%= chat.msg %></textarea>
+    <br><br>
+    <button type="submit">Submit Edit</button>
+</form>
+    <br>
+    <a href="/chats">Back to Chats</a>
+    </div>
+
+     <script>
+  function confirmEdit() {
+    return confirm("Are you sure you want to edit this chat?");
+  }
+</script>
+</body>
+</html>
